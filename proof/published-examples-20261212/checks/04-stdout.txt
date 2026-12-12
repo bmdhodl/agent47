@@ -1,0 +1,32 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> scripts\verify_release_example.py:2:1
+   |
+ 1 |   """Verify the published wheel's offline example before release distribution."""
+ 2 | / import argparse
+ 3 | | import json
+ 4 | | import os
+ 5 | | from pathlib import Path
+ 6 | | import platform
+ 7 | | import re
+ 8 | | import subprocess
+ 9 | | import sys
+10 | | import tempfile
+11 | |
+12 | | from send_release_email import REPOSITORY, build_payload, get_json
+   | |__________________________________________________________________^
+13 |
+14 |   EVENTS = {"guard.budget_exceeded", "guard.loop_detected", "guard.retry_limit_exceeded"}
+   |
+help: Organize imports
+   |
+4  | import os
+   - from pathlib import Path
+5  | import platform
+--------------------------------------------------------------------------------
+9  | import tempfile
+10 + from pathlib import Path
+11 |
+   |
+
+Found 1 error.
+[*] 1 fixable with the `--fix` option.

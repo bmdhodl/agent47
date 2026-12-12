@@ -53,12 +53,13 @@ agentguard hook claude-code --install --write
 
 This installs a Claude Code hook that refuses the third identical tool call in
 a row and a call that already failed twice. "Identical" ignores JSON key order
-and preserves case and whitespace in values. The optional `no_progress_max`
-rule refuses a tool after repeated empty or same-error results even when input
-changes; it is off by default. Refusals omit raw input and go to
+and preserves case and whitespace in values. Refusals go to
 `.agentguard/claude-code/trace.jsonl`. It
 checks tool calls, not tokens or subscription quota. See the
 [Claude Code hook guide](docs/guides/claude-code-hook.md).
+
+The source branch also has an optional `no_progress_max` rule and redacted
+refusal inputs. Those changes are not in the published 2.0.0 package.
 
 ### Guard a script without editing it (new in 2.0.0)
 
@@ -112,31 +113,36 @@ Expected output: `Stopped before call 3`.
 
 ### Stop a reworded loop
 
-A stuck agent often rewords each retry, so no call repeats exactly.
-`max_no_progress` counts results instead: the same tool coming back empty, or
-with the same error, N times in a row stops the run whatever the arguments.
-`normalize=True` canonicalizes containers while preserving case and whitespace
-in argument values. Both options are off by default.
+A stuck agent can reword each retry, so no call repeats exactly. In the
+published 2.0.0 package, `FuzzyLoopGuard` can bound how often the same tool is
+called even when its arguments change. This example allows two searches and
+refuses the third before it runs.
 
 ```python
-from agentguard import LoopDetected, LoopGuard
+from agentguard import FuzzyLoopGuard, LoopDetected
 
-loop = LoopGuard(normalize=True, max_no_progress=3)
+loop = FuzzyLoopGuard(max_tool_repeats=3, window=6)
+completed = 0
 
 for pattern in ["retry_count", "retryCount", "retries"]:
-    loop.check("grep", {"pattern": pattern})
-    matches = []  # Put your search here. This one finds nothing.
     try:
-        loop.record_result("grep", matches, tool_args={"pattern": pattern})
-    except LoopDetected as stop:
-        print(stop)
+        loop.check("grep", {"pattern": pattern})
+    except LoopDetected:
+        print(f"Stopped before search {completed + 1}")
+        break
+    # Put your search here, after the check.
+    completed += 1
+
+assert completed == 2
 ```
 
-Expected output: `No progress: grep came back empty 3 times in a row (limit:
-3). Change the approach instead of rewording
-the call.` Functions wrapped with `trace_tool` feed results to the guard
-automatically. Any other result in between starts the count over, so
-pagination and edit-then-test cycles do not trip it.
+Expected output: `Stopped before search 3`.
+
+This is a frequency rule, not a judgment of progress. It ignores arguments
+and results, so productive repeated searches or pagination can also hit it.
+Choose a limit that fits your workflow, or use `LoopGuard` for identical calls.
+Result-aware `LoopGuard(max_no_progress=...)` and `normalize=True` are source
+branch options; they are not available in the published 2.0.0 package.
 
 ### Connect a provider
 

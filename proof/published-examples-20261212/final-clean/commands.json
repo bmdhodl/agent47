@@ -1,0 +1,130 @@
+{
+  "status": "passed",
+  "package": "agentguard47==2.0.0",
+  "commands": [
+    {
+      "argv": [
+        "C:\\Python313\\python.exe",
+        "-m",
+        "venv",
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--disable-pip-version-check",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--only-binary=:all:",
+        "--no-deps",
+        "--report",
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\install-report.json",
+        "agentguard47==2.0.0"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nimport runpy, sys\nsys.argv = ['agentguard', 'doctor']\nrunpy.run_module('agentguard.cli', run_name='__main__')\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import importlib.metadata, runpy, socket, sys\nassert importlib.metadata.version('agentguard47') == '2.0.0'\n# The base wheel must not pull any provider, framework, or MCP package.\nassert all('extra ==' in r for r in importlib.metadata.requires('agentguard47') or [])\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline demo attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsys.argv = ['agentguard', 'demo', '--feedback']\nrunpy.run_module('agentguard.cli', run_name='__main__')\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nimport runpy, sys\nsys.argv = ['agentguard', 'report', 'agentguard_demo_traces.jsonl']\nrunpy.run_module('agentguard.cli', run_name='__main__')\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nimport runpy, sys\nsys.argv = ['agentguard', 'quickstart', '--framework', 'raw', '--write']\nrunpy.run_module('agentguard.cli', run_name='__main__')\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nimport runpy\nrunpy.run_path('D:\\\\worktrees\\\\agent47-published-examples-20261212\\\\.venv\\\\agentguard-release-bg4gg65p\\\\agentguard_raw_quickstart.py', run_name='__main__')\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nimport runpy, sys\nsys.argv = ['agentguard', 'report', '.agentguard/traces.jsonl']\nrunpy.run_module('agentguard.cli', run_name='__main__')\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nfrom agentguard import BudgetExceeded, BudgetGuard\n\nbudget = BudgetGuard(max_calls=2)\ncompleted = 0\n\nfor _ in range(3):\n    try:\n        budget.check()  # Check before the operation.\n        # Put your provider or tool call here.\n        completed += 1\n        budget.consume(calls=1)  # Record the completed operation.\n    except BudgetExceeded:\n        print(f\"Stopped before call {completed + 1}\")\n\nassert completed == 2\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nfrom agentguard import FuzzyLoopGuard, LoopDetected\n\nloop = FuzzyLoopGuard(max_tool_repeats=3, window=6)\ncompleted = 0\n\nfor pattern in [\"retry_count\", \"retryCount\", \"retries\"]:\n    try:\n        loop.check(\"grep\", {\"pattern\": pattern})\n    except LoopDetected:\n        print(f\"Stopped before search {completed + 1}\")\n        break\n    # Put your search here, after the check.\n    completed += 1\n\nassert completed == 2\n"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p\\venv\\Scripts\\python.exe",
+        "-I",
+        "-c",
+        "import socket\ndef offline(*args, **kwargs):\n    raise RuntimeError('Offline example attempted network access')\nsocket.socket.connect = offline\nsocket.create_connection = offline\nsocket.socket.connect_ex = offline\nfrom agentguard import BudgetExceeded, BudgetGuard\n\nbudget = BudgetGuard(max_calls=3)\n\nfor step in range(1, 6):\n    try:\n        budget.consume(calls=1)\n    except BudgetExceeded:\n        print(f\"Stopped before operation {step}.\")\n        break\n    print(f\"Operation {step} allowed.\")"
+      ],
+      "cwd": "D:\\worktrees\\agent47-published-examples-20261212\\.venv\\agentguard-release-bg4gg65p",
+      "exit_code": 0
+    }
+  ],
+  "sha256": {
+    "README.md": "7f44682989c5f65fdfbd823ba4ac970c2d4a98faca5d3c984a846b8a46aaac74",
+    "scripts\\verify_release_example.py": "bb6b805b15c51795147918f770b9cb0f8b91a472e3e39ffd981c97ba09a2d087"
+  }
+}

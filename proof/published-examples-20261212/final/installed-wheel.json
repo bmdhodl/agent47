@@ -1,0 +1,15 @@
+[
+  {
+    "name": "agentguard47",
+    "version": "2.0.0",
+    "download_info": {
+      "url": "https://files.pythonhosted.org/packages/70/3e/7554acd070f884415825b1cb94727bbf696b433160de94d629acc448a48c/agentguard47-2.0.0-py3-none-any.whl",
+      "archive_info": {
+        "hash": "sha256=7e4fb4b258399a9cdbe77f4b351ed715342442079a7a5855f7aed243590f2d3b",
+        "hashes": {
+          "sha256": "7e4fb4b258399a9cdbe77f4b351ed715342442079a7a5855f7aed243590f2d3b"
+        }
+      }
+    }
+  }
+]

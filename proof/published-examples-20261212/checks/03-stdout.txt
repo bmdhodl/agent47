@@ -1,0 +1,9 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.2, pytest-9.0.3, pluggy-1.6.0
+rootdir: D:\worktrees\agent47-published-examples-20261212\sdk
+configfile: pyproject.toml
+collected 20 items
+
+sdk\tests\test_release_example.py ....................                   [100%]
+
+============================= 20 passed in 0.35s ==============================

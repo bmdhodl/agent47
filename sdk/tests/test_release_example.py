@@ -1,6 +1,7 @@
 import importlib.util
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import pytest
@@ -36,6 +37,57 @@ def test_failed_install_never_runs_demo():
         example.verify_wheel("v1.4.0")
     assert run.call_count == 2
     assert "agentguard47==1.4.0" in run.call_args.args[0]
+
+
+@pytest.mark.parametrize("readme", ["", "### Stop\n```python\npass\n```\n```python\npass\n```"])
+def test_missing_or_ambiguous_readme_example_is_not_silently_skipped(readme):
+    with pytest.raises(ValueError, match="Expected one Python example"):
+        example.readme_example("Stop", readme)
+
+
+def test_readme_example_does_not_borrow_a_later_sections_code():
+    with pytest.raises(ValueError):
+        example.readme_example("Stop", "### Stop\nNo code.\n### Other\n```python\npass\n```")
+
+
+def test_successful_process_without_expected_stop_is_not_proof(tmp_path):
+    with patch.object(example, "run", return_value=SimpleNamespace(stdout="started successfully")), \
+            pytest.raises(ValueError, match="did not demonstrate its stop"):
+        example.verify_readme_examples("published-python", tmp_path)
+
+
+def test_readme_examples_run_with_the_published_interpreter_in_isolated_mode(tmp_path):
+    outputs = [SimpleNamespace(stdout=message) for message in example.README_EXAMPLES.values()]
+    with patch.object(example, "run", side_effect=outputs) as run:
+        example.verify_readme_examples("published-python", tmp_path)
+    assert run.call_count == 2
+    for call in run.call_args_list:
+        assert call.args[0][:3] == ["published-python", "-I", "-c"]
+        assert "Offline example attempted network access" in call.args[0][3]
+        assert call.args[1] == tmp_path
+
+
+def test_offline_probe_refuses_connections_before_dns():
+    with pytest.raises(example.subprocess.CalledProcessError) as failure:
+        example.run([sys.executable, "-I", "-c", example.offline_code(
+            "socket.create_connection(('example.invalid', 443))\n")], ROOT)
+    assert "Offline example attempted network access" in failure.value.stderr
+
+
+def test_example_child_environment_does_not_inherit_credentials(monkeypatch, tmp_path):
+    monkeypatch.setenv("OPENAI_API_KEY", "synthetic-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "synthetic-key")
+    monkeypatch.setenv("AGENTGUARD_SYNC_URL", "https://example.invalid")
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "credential.helper")
+    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "synthetic-helper")
+    with patch.object(example.subprocess, "run") as run:
+        example.run(["published-python", "-I", "-c", "pass"], tmp_path)
+    environment = run.call_args.kwargs["env"]
+    assert "OPENAI_API_KEY" not in environment
+    assert "ANTHROPIC_API_KEY" not in environment
+    assert "AGENTGUARD_SYNC_URL" not in environment
+    assert not any(key.startswith("GIT_CONFIG_") for key in environment)
 
 
 def test_workflow_verifies_before_email_without_write_access():

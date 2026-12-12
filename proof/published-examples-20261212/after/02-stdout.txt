@@ -1,0 +1,5 @@
+Collecting agentguard47==2.0.0
+  Using cached agentguard47-2.0.0-py3-none-any.whl.metadata (21 kB)
+Using cached agentguard47-2.0.0-py3-none-any.whl (153 kB)
+Installing collected packages: agentguard47
+Successfully installed agentguard47-2.0.0
