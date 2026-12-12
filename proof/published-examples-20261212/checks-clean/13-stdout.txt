@@ -1,0 +1,28 @@
+
+> @agentguard47/mcp-server@0.2.2 test
+> npm run build && node --test dist/__tests__/*.test.js
+
+
+> @agentguard47/mcp-server@0.2.2 build
+> tsc
+
+✔ REGRESSION: missing key directs new users to the local SDK (0.6921ms)
+✔ client trims base URL, encodes trace IDs, and sends bearer auth (15.0522ms)
+✔ isDecisionEvent recognizes decision lifecycle events (0.4244ms)
+✔ extractDecisionPayload normalizes trace and event fields (0.1101ms)
+✔ extractDecisionEvents filters by workflow and trace (0.5853ms)
+✔ buildToolShape supports string, number, and boolean fields (1.5601ms)
+✔ REGRESSION: query_traces discloses closed hosted accounts (1.0449ms)
+✔ query_traces exposes read-only annotations and agent-use guidance (0.1169ms)
+✔ get_trace_decisions returns normalized decision payloads (0.2516ms)
+✔ check_budget returns warning status and cost summary (0.1728ms)
+✔ all tools expose object input schemas (0.061ms)
+✔ published MCP tools are read-only and deny mutating budget names (0.4512ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.0006
