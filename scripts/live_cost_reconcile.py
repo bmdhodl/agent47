@@ -31,7 +31,7 @@ import time
 import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterator, Mapping
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -260,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     recorded, recorded_cost = recorded_totals(trace_path.read_text(encoding="utf-8").splitlines())
     window = (int(run_start) // 60 * 60, (int(run_end) // 60 + 2) * 60)
     say(f"calls {sum(r['requests'] for r in recorded.values())} | guard cost ${guard_cost:.8f} | "
-        f"window {datetime.fromtimestamp(window[0], timezone.utc):%Y-%m-%dT%H:%MZ} +"
+        f"window {datetime.fromtimestamp(window[0], UTC):%Y-%m-%dT%H:%MZ} +"
         f"{(window[1] - window[0]) // 60}m")
 
     raw: list[dict[str, Any]] = []
@@ -286,7 +286,7 @@ def main(argv: list[str] | None = None) -> int:
     say("GATE PASS" if ok else "GATE FAIL: AgentGuard's record does not match OpenAI's")
 
     say()
-    day = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=2)
+    day = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=2)
     for line in cost_report(get, day):
         say(line)
 
