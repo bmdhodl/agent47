@@ -43,7 +43,7 @@ class TestReviewReadinessGuard(unittest.TestCase):
                 runs-on: ubuntu-latest
                 steps:
                   - name: Checkout trusted base review runtime
-                    uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+                    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
                     with:
                       ref: __CHECKOUT_REF__
                       fetch-depth: __FETCH_DEPTH__
@@ -140,7 +140,7 @@ __CHECKOUT_PATH__
                 checkout_fetch_depth="0",
                 review_prefix="gh pr diff \"$PR\" | head -c 200000\n                      ",
             ).replace(
-                "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0",
+                "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
                 "actions/checkout@v5",
             )
             self._write_repo_fixture(repo_root, workflow)
@@ -303,7 +303,7 @@ __CHECKOUT_PATH__
     def test_single_token_bearing_sequence_rejects_safe_decoy_and_malicious_secondary(self):
         safe_decoy = """
       - name: Decoy trusted checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Decoy trusted install
         working-directory: .github/claude-review
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -312,7 +312,7 @@ __CHECKOUT_PATH__
 """
         malicious_secondary = """
       - name: Secondary PR checkout
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           path: pr-runtime

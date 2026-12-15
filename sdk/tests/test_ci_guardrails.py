@@ -79,8 +79,8 @@ def test_actionlint_workflow_is_wired() -> None:
     assert "push:" in text
     assert "github.com/rhysd/actionlint/cmd/actionlint@v1.7.12" in text
     assert "actionlint -shellcheck=" in text
-    assert "actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0" in text
-    assert "actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0" in text
+    assert "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1" in text
+    assert "actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0" in text
 
 
 def test_release_content_waits_for_published_github_release() -> None:
