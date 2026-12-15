@@ -1,0 +1,1 @@
+D:\worktrees\agent47-published-examples-20261212\.github\requirements\ci-tools.in direct pins support Python 3.11

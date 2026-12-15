@@ -95,5 +95,5 @@ def test_workflow_verifies_before_scanning_and_retains_existing_policy():
     for unchanged in ["rules-ref: v0.2.0", "version: v0.1.6", "continue-on-error: true",
                       'comment-on-pr: "false"', 'TRUSTABL_TELEMETRY: "0"',
                       "test -s trustabl.json", "test -s trustabl.sarif",
-                      "trustabl/trustabl-action@d97575c864814bf4965fa2c72c044224d372723a"]:
+                      "trustabl/trustabl-action@471a7eeb421a56501237df4b8a014c376fc250b8"]:
         assert unchanged in text

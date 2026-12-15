@@ -1,0 +1,4 @@
+Operation 1 allowed.
+Operation 2 allowed.
+Operation 3 allowed.
+Stopped before operation 4.

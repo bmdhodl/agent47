@@ -1,0 +1,4 @@
+BudgetGuard stopped simulated spend: Cost budget exceeded: $5.0200 > $5.0000 (this call added $2.5100)
+LoopGuard stopped repeated tool calls: Loop detected: tool.search({"query":"agentguard quickstart"}) repeated 3 times in last 6 calls. Consider varying the arguments or breaking the loop.
+Traces saved to .agentguard/traces.jsonl
+Inspect with: agentguard report .agentguard/traces.jsonl

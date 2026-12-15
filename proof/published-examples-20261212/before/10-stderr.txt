@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<string>", line 8, in <module>
+    loop = LoopGuard(normalize=True, max_no_progress=3)
+TypeError: LoopGuard.__init__() got an unexpected keyword argument 'normalize'
