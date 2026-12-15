@@ -1,0 +1,16 @@
+AgentGuard report
+  Total events: 14
+  Spans: 4  Events: 9
+  Approx run time: 2.0 ms
+  Reasoning steps: 0
+  Tool results: 1
+  LLM results: 2
+  Estimated cost: $5.0200
+  Savings ledger: exact 0 tokens / $0.0000, estimated 0 tokens / $2.5100
+  Loop guard triggered: 1 time(s)
+  Guard events:
+    guard.budget_exceeded: 1
+    guard.loop_detected: 1
+  Incident hint: rerun with `agentguard incident` for a shareable incident report
+
+Traced by AgentGuard | agentguard47.com
